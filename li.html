@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 For My Guddu 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Pacifico&family=Caveat:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Caveat', cursive;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 50%, #ffb3c1 100%);
+            min-height: 100vh;
+        }
+
+        /* ========== FLOATING HEARTS BACKGROUND ========== */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatHeart 8s infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========== SCREEN MANAGEMENT ========== */
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ========== SCENE 1: OPENING SCREEN ========== */
+        .doll-container {
+            margin-bottom: 30px;
+            animation: floatDoll 3s ease-in-out infinite;
+        }
+
+        @keyframes floatDoll {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+
+        .doll-gif {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            box-shadow: 0 10px 40px rgba(255, 77, 109, 0.5);
+            border: 5px solid white;
+            object-fit: cover;
+        }
+
+        .typewriter-text {
+            font-size: 32px;
+            color: white;
+            text-align: center;
+            margin: 20px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            min-height: 50px;
+        }
+
+        .question-box {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(255, 77, 109, 0.4);
+            margin: 30px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .question-box h2 {
+            font-size: 36px;
+            color: #ff4d6d;
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 30px;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 24px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff4d6d, #ff758f);
+            color: white;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 5px 20px rgba(255, 77, 109, 0.5);
+            }
+            50% {
+                box-shadow: 0 5px 40px rgba(255, 77, 109, 0.9);
+            }
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #ffd6e0, #ffb3c1);
+            color: #ff4d6d;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .persuasion-text {
+            font-size: 28px;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            margin-top: 20px;
+            font-weight: 700;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== SCENE 2: LOVE MESSAGE SCREEN ========== */
+        .love-message-container {
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 77, 109, 0.5);
+            margin: 20px;
+            animation: loveGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes loveGlow {
+            0%, 100% { box-shadow: 0 20px 60px rgba(255, 77, 109, 0.5); }
+            50% { box-shadow: 0 20px 80px rgba(255, 77, 109, 0.8), 0 0 30px rgba(255, 215, 0, 0.3); }
+        }
+
+        .love-message {
+            font-size: 28px;
+            color: #ff4d6d;
+            line-height: 1.4;
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            text-align: center;
+            white-space: pre-line;
+        }
+
+        /* ========== SCENE 3: GIFT BOXES SCREEN ========== */
+        .gifts-intro {
+            font-size: 40px;
+            color: white;
+            text-shadow: 3px 3px 15px rgba(0,0,0,0.4);
+            margin-bottom: 50px;
+            font-family: 'Dancing Script', cursive;
+            animation: fadeInScale 1s;
+            text-align: center;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .gift-boxes-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .gift-box {
+            background: linear-gradient(135deg, #ff4d6d, #ff758f);
+            padding: 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-box::before {
+            content: '💕';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px;
+            animation: ribbonShake 1s infinite;
+        }
+
+        @keyframes ribbonShake {
+            0%, 100% { transform: translateX(-50%) rotate(-5deg); }
+            50% { transform: translateX(-50%) rotate(5deg); }
+        }
+
+        .gift-box:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.6);
+        }
+
+        .gift-box-content {
+            text-align: center;
+            color: white;
+        }
+
+        .gift-box-content .gift-icon {
+            font-size: 60px;
+            margin: 20px 0;
+        }
+
+        .gift-box-content .gift-label {
+            font-size: 24px;
+            font-weight: 700;
+            font-family: 'Caveat', cursive;
+        }
+
+        /* ========== SCENE 4: INDIVIDUAL GIFT SCREEN (FULL SCREEN) ========== */
+        .gift-detail-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 50%, #ffb3c1 100%);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .gift-detail-screen::before {
+            content: '💋 💕 💖 💗 💝 💞 💌';
+            position: fixed;
+            top: 10px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 24px;
+            animation: floatEmojis 4s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        .gift-detail-screen::after {
+            content: '💋 💕 💖 💗 💝 💞 💌';
+            position: fixed;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 24px;
+            animation: floatEmojis 4s ease-in-out infinite reverse;
+            opacity: 0.6;
+        }
+
+        @keyframes floatEmojis {
+            0%, 100% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+        }
+
+        .gift-detail-screen.active {
+            display: flex;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .gift-content-wrapper {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .gift-title {
+            font-size: 48px;
+            color: #ff4d6d;
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 5px rgba(255, 77, 109, 0.3);
+        }
+
+        .gift-gif-container {
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .gift-gif {
+            max-width: 100%;
+            width: 100%;
+            height: 300px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 77, 109, 0.4);
+            object-fit: cover;
+            animation: romanticPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes romanticPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); box-shadow: 0 15px 50px rgba(255, 77, 109, 0.6); }
+        }
+
+        .romantic-emoji {
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .gift-message {
+            font-size: 28px;
+            color: #ff4d6d;
+            line-height: 1.5;
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            margin: 30px 0;
+            text-align: left;
+            white-space: pre-line;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(255, 182, 193, 0.3);
+            border-radius: 15px;
+        }
+
+        .next-gift-btn {
+            background: linear-gradient(135deg, #ff4d6d, #ff758f);
+            color: white;
+            padding: 15px 50px;
+            font-size: 24px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .next-gift-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 77, 109, 0.7);
+        }
+
+        /* ========== SCENE 5: FINAL SCREEN ========== */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .final-message-container {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .final-title {
+            font-size: 56px;
+            color: white;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 4px 4px 20px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+            animation: glowPulse 2s infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                text-shadow: 4px 4px 20px rgba(0,0,0,0.5);
+            }
+            50% {
+                text-shadow: 4px 4px 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 77, 109, 0.6);
+            }
+        }
+
+        .final-subtitle {
+            font-size: 36px;
+            color: white;
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            margin: 20px 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .final-signature {
+            font-size: 32px;
+            color: white;
+            font-family: 'Dancing Script', cursive;
+            margin-top: 30px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hug-btn {
+            background: white;
+            color: #ff4d6d;
+            padding: 20px 60px;
+            font-size: 28px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .hug-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5);
+        }
+
+        .hug-gif-container {
+            margin-top: 40px;
+            display: none;
+        }
+
+        .hug-gif-container.show {
+            display: block;
+            animation: fadeInScale 0.5s;
+        }
+
+        .hug-gif {
+            max-width: 100%;
+            height: 350px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.4);
+            object-fit: cover;
+            border: 3px solid white;
+        }
+
+        /* Heart explosion animation */
+        .heart-explosion {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 100px;
+            animation: explode 1s ease-out;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(3);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .typewriter-text {
+                font-size: 24px;
+            }
+            
+            .question-box h2 {
+                font-size: 28px;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 20px;
+            }
+            
+            .love-message {
+                font-size: 22px;
+            }
+            
+            .gift-message {
+                font-size: 22px;
+            }
+            
+            .final-title {
+                font-size: 36px;
+            }
+            
+            .gift-title {
+                font-size: 32px;
+            }
+            
+            .gift-gif {
+                height: 200px;
+            }
+            
+            .gifts-intro {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="love.mpeg" type="audio/mpeg">
+    </audio>
+    <button onclick="playMusic()" style="position:fixed;top:10px;right:10px;z-index:9999;padding:10px 20px;background:#ff4d6d;color:white;border:none;border-radius:20px;cursor:pointer;">🎵 Play Music</button>
+
+    <!-- ========== SCENE 1: OPENING SCREEN ========== -->
+    <div class="screen active" id="openingScreen">
+        <div class="doll-container">
+            <div style="font-size: 150px; animation: heartbeat 1s infinite;">💑</div>
+        </div>
+        <div class="typewriter-text" id="typewriterText"></div>
+        <div id="questionSection" style="display: none;">
+            <div class="question-box">
+                <h2>Ek important sawaal puchu? 🥺</h2>
+                <div class="button-container">
+                    <button class="btn btn-yes" id="yesBtn" onclick="clickedYes()">YES 💖</button>
+                    <button class="btn btn-no" id="noBtn" onclick="clickedNo()">NO 🙈</button>
+                </div>
+            </div>
+            <div class="persuasion-text" id="persuasionText"></div>
+        </div>
+    </div>
+
+    <!-- ========== SCENE 2: LOVE MESSAGE SCREEN ========== -->
+    <div class="screen" id="loveMessageScreen">
+        <div class="love-message-container">
+            <div class="love-message" id="loveMessage"></div>
+        </div>
+    </div>
+
+    <!-- ========== SCENE 3: GIFT BOXES SCREEN ========== -->
+    <div class="screen" id="giftBoxesScreen">
+        <div class="gifts-intro">✨ Guddu, these 4 gifts are from my heart... ✨</div>
+        <div class="gift-boxes-container">
+            <div class="gift-box" onclick="openGift(1)">
+                <div class="gift-box-content">
+                    <div class="gift-icon">💝</div>
+                    <div class="gift-label">Our Journey</div>
+                </div>
+            </div>
+            <div class="gift-box" onclick="openGift(2)">
+                <div class="gift-box-content">
+                    <div class="gift-icon">💝</div>
+                    <div class="gift-label">Memories</div>
+                </div>
+            </div>
+            <div class="gift-box" onclick="openGift(3)">
+                <div class="gift-box-content">
+                    <div class="gift-icon">💝</div>
+                    <div class="gift-label">My Feelings</div>
+                </div>
+            </div>
+            <div class="gift-box" onclick="openGift(4)">
+                <div class="gift-box-content">
+                    <div class="gift-icon">💝</div>
+                    <div class="gift-label">Forever Promise</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SCENE 4: INDIVIDUAL GIFT SCREENS ========== -->
+    
+    <!-- Gift 1: Our Journey -->
+    <div class="gift-detail-screen" id="gift1Screen">
+        <div class="gift-content-wrapper">
+            <h1 class="gift-title">💞 Our Journey 💞</h1>
+            <div class="gift-gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXFpa3oxOWd6dmJyYjJhYzRwemRtaGZtN2Njemdxbzg4aGVyZWIwOSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/733TLTuTCTxQs/giphy.gif" alt="Hug GIF" class="gift-gif">
+            </div>
+            <div class="gift-message" id="gift1Message"></div>
+            <button class="next-gift-btn" onclick="closeGift(1)">Continue 💕</button>
+        </div>
+    </div>
+
+    <!-- Gift 2: Memories -->
+    <div class="gift-detail-screen" id="gift2Screen">
+        <div class="gift-content-wrapper">
+            <h1 class="gift-title">🌸 Memories 🌸</h1>
+            <div class="gift-gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNjJmOGJsbHdkNXNjOXBtODZub2hnZnk3NnZjamdxaDJvbHZhc2dpOCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ZWl9Krj707BQsrs2sb/giphy.gif" alt="Love GIF" class="gift-gif">
+            </div>
+            <div class="gift-message" id="gift2Message"></div>
+            <button class="next-gift-btn" onclick="closeGift(2)">Continue 💕</button>
+        </div>
+    </div>
+
+    <!-- Gift 3: My Feelings -->
+    <div class="gift-detail-screen" id="gift3Screen">
+        <div class="gift-content-wrapper">
+            <h1 class="gift-title">🥺💓 My Feelings 💓🥺</h1>
+            <div class="gift-gif-container">
+                <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExbjB5aWZ0NDkxemQ1YnNsbDV6eGY4dmpyb3dsMDQzd2IxaW4wcjF1NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/RMGwfqiYjOjtm2kNh6/giphy.gif" alt="Love Couple GIF" class="gift-gif">
+            </div>
+            <div class="gift-message" id="gift3Message"></div>
+            <button class="next-gift-btn" onclick="closeGift(3)">Continue 💕</button>
+        </div>
+    </div>
+
+    <!-- Gift 4: Forever Promise -->
+    <div class="gift-detail-screen" id="gift4Screen">
+        <div class="gift-content-wrapper">
+            <h1 class="gift-title">💍 Forever Promise 💍</h1>
+            <div class="gift-gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dHJ4bWRwMG5zY28zMGptdWU0ZDc2MnkwM2toMG1nNTVzZGo3dWYzMiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/GFtJhEvG3681y/giphy.gif" alt="Kiss GIF" class="gift-gif">
+            </div>
+            <div class="gift-message" id="gift4Message"></div>
+            <button class="next-gift-btn" onclick="goToFinalScreen()">See Final Surprise 💖</button>
+        </div>
+    </div>
+
+    <!-- ========== SCENE 5: FINAL SCREEN ========== -->
+    <div class="screen" id="finalScreen">
+        <div class="confetti-container" id="confettiContainer"></div>
+        <div class="final-message-container">
+            <h1 class="final-title">💟 HAPPY VALENTINE'S DAY GUDDU 💟</h1>
+            <p class="final-subtitle">Tu meri aaj bhi hai aur meri kal bhi.</p>
+            <p class="final-signature">LOVE YOU FOREVER ❤️<br>— Duggu</p>
+            <button class="hug-btn" onclick="sendHug()">💌 Send a Hug</button>
+            <div class="hug-gif-container" id="hugGifContainer">
+                <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3aXd2eTcwNjJkMnptOThqcTZ4MHd2bnBtZ2l6MGJpcGw2OGttdHl4cyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/WRFYwqgaiDDMs/giphy.gif" alt="Hug GIF" class="hug-gif">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== GLOBAL VARIABLES ==========
+        let noClickCount = 0;
+        const persuasionMessages = [
+            "Pakka? 😏",
+            "Soch lo 😌",
+            "Thoda aur soch lo Guddu 🥺",
+            "Dil tod dogi kya? 💔"
+        ];
+
+        // ========== FLOATING HEARTS ==========
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['❤️', '💕', '💖', '💗', '💝', '💞'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 8000);
+            }, 300);
+        }
+
+        // ========== BACKGROUND MUSIC ==========
+        function playMusic() {
+            const music = document.getElementById('bgMusic');
+            music.volume = 0.3;
+            music.play().catch(e => {
+                // Music autoplay might be blocked by browser
+                // User can click anywhere to start music
+                document.body.addEventListener('click', function startMusic() {
+                    music.play();
+                    document.body.removeEventListener('click', startMusic);
+                }, { once: true });
+            });
+        }
+
+        // ========== TYPEWRITER EFFECT ==========
+        function typeWriter(text, element, delay = 50, callback) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, delay);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            type();
+        }
+
+        // ========== SCENE 1: OPENING SEQUENCE ==========
+        function startOpeningSequence() {
+            const textElement = document.getElementById('typewriterText');
+            const questionSection = document.getElementById('questionSection');
+            
+            // First message
+            typeWriter("Hey Guddu 💕 Aaj ka kya plan hai? 😌", textElement, 50, () => {
+                setTimeout(() => {
+                    // Second message
+                    typeWriter("Ek important sawaal puchu? 🥺", textElement, 50, () => {
+                        setTimeout(() => {
+                            questionSection.style.display = 'block';
+                            questionSection.style.animation = 'fadeIn 0.5s';
+                        }, 1000);
+                    });
+                }, 2000);
+            });
+        }
+
+        // ========== NO BUTTON CLICKED ==========
+        function clickedNo() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const persuasionText = document.getElementById('persuasionText');
+            
+            if (noClickCount < persuasionMessages.length) {
+                persuasionText.textContent = persuasionMessages[noClickCount];
+                persuasionText.style.animation = 'none';
+                setTimeout(() => {
+                    persuasionText.style.animation = 'fadeIn 0.5s';
+                }, 10);
+                
+                // Grow YES button
+                const currentYesSize = 1 + (noClickCount * 0.3);
+                yesBtn.style.transform = `scale(${currentYesSize})`;
+                
+                // Shrink NO button
+                const currentNoSize = 1 - (noClickCount * 0.2);
+                noBtn.style.transform = `scale(${Math.max(currentNoSize, 0.3)})`;
+                
+                noClickCount++;
+            }
+        }
+
+        // ========== YES BUTTON CLICKED ==========
+        function clickedYes() {
+            // Heart explosion effect
+            const explosion = document.createElement('div');
+            explosion.className = 'heart-explosion';
+            explosion.textContent = '💖';
+            document.body.appendChild(explosion);
+            setTimeout(() => explosion.remove(), 1000);
+            
+            // Switch to love message screen
+            setTimeout(() => {
+                switchScreen('openingScreen', 'loveMessageScreen');
+                showLoveMessage();
+            }, 1000);
+        }
+
+        // ========== SCENE 2: LOVE MESSAGE ==========
+        function showLoveMessage() {
+            const messageElement = document.getElementById('loveMessage');
+            const fullMessage = `Hey yaar Guddu... Tere saath 3 saal hone rahe hain 💕
+Kya memories hain humare... Kya moments jeeye hain... 
+Kya struggles, kya jagde 😄 
+Par har din special tha...
+
+Yaad hai? 
+
+30 April, 7PM, 2024 
+Jab maine tujhe propose kiya 💍
+
+26 September 2023 
+Jab hum mile the pehli baar 💞
+
+Woh chappal wala cute moment 😄 
+Abhi bhi yaad hai mujhe...
+
+Main bahut grateful hoon Guddu ❤️ 
+Tu meri life ka best part hai.`;
+            
+            typeWriter(fullMessage, messageElement, 40, () => {
+                setTimeout(() => {
+                    switchScreen('loveMessageScreen', 'giftBoxesScreen');
+                }, 3000);
+            });
+        }
+
+        // ========== SCENE 3: OPEN INDIVIDUAL GIFT ==========
+        function openGift(giftNumber) {
+            const giftScreen = document.getElementById(`gift${giftNumber}Screen`);
+            const messageElement = document.getElementById(`gift${giftNumber}Message`);
+            
+            const messages = {
+                1: `Guddu... Jab hum mile the na... tab nahi pata tha ki tu meri aadat ban jayegi 💕
+
+26 September 2023... woh din meri life ka turning point tha
+
+Teri hasi, tera style, tera gussa bhi cute lagta hai 😄
+
+Hum sirf mile nahi the... hum connect hue the 💞
+
+Vo din ka socha tho OMG lagta hai vaha se ab tak its been 3 years... Aaj 14 Feb 2026 hai
+
+Kyaa jeeyee yrr... hum life sabi packed thaa, hamare life mai almost ek movie k tarah ufff....!!!
+
+Abi aage bath hai leee aa next gift ko... okay... 💕`,
+                
+                2: `Arhee guddu aahi kyaa?? Ufffhhh... yrrr kyaa life thaaa yrr
+
+Ek bar rewind jaa k aa vo propose day aur vo pehlaa parking kiss
+
+OMG boli thi... LKCET ka time, jis college ko dekhaa the sath mai
+Aaj vahi sath pad rahe hai uffff...
+
+3 saal hone rahe hain Guddu... aur har din ek story hai 💗
+
+Kya jagde hue 😄 kya struggles aaye par kabhi saath nahi chhoda
+
+Woh chappal wala moment yaad hai? 😆 Aaj bhi yaad karke hasta hoon
+
+Hum perfect nahi... par hum real hain ❤️`,
+                
+                3: `Sach bolu Guddu... tu meri peace hai 💗
+Jab tu khush hoti hai toh mera din ban jata hai
+Jab tu sad hoti hai toh dil dukhta hai
+Tu sirf girlfriend nahi... meri best friend meri support system meri comfort place hai ❤️`,
+                
+                4: `30 April, 7PM, 2024 💍 Jab maine tujhe propose kiya... woh moment real tha
+Guddu... main perfect nahi hoon par tera hoon ❤️
+Aaj Valentine's Day par sirf ek promise:
+Chahe kuch bhi ho main tere saath hoon
+Love you forever Guddu 💞 — Duggu`
+            };
+            
+            giftScreen.classList.add('active');
+            setTimeout(() => {
+                typeWriter(messages[giftNumber], messageElement, 50);
+            }, 300);
+        }
+
+        // ========== CLOSE GIFT ==========
+        function closeGift(giftNumber) {
+            const giftScreen = document.getElementById(`gift${giftNumber}Screen`);
+            giftScreen.classList.remove('active');
+        }
+
+        // ========== GO TO FINAL SCREEN ==========
+        function goToFinalScreen() {
+            const gift4Screen = document.getElementById('gift4Screen');
+            gift4Screen.classList.remove('active');
+            
+            setTimeout(() => {
+                switchScreen('giftBoxesScreen', 'finalScreen');
+                createConfetti();
+            }, 300);
+        }
+
+        // ========== CONFETTI EFFECT ==========
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#ffd700', '#ff4d6d', '#ff758f', '#ffb3c1', '#fff'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    container.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+            
+            // Keep creating confetti
+            setInterval(() => {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }, 300);
+        }
+
+        // ========== SEND HUG ==========
+        function sendHug() {
+            const hugContainer = document.getElementById('hugGifContainer');
+            hugContainer.classList.add('show');
+        }
+
+        // ========== UTILITY: SWITCH SCREENS ==========
+        function switchScreen(fromId, toId) {
+            const fromScreen = document.getElementById(fromId);
+            const toScreen = document.getElementById(toId);
+            
+            fromScreen.classList.remove('active');
+            toScreen.classList.add('active');
+        }
+
+        // ========== INITIALIZE ON PAGE LOAD ==========
+        window.onload = function() {
+            createFloatingHearts();
+            playMusic();
+            setTimeout(startOpeningSequence, 500);
+        };
+    </script>
+</body>
+</html>
